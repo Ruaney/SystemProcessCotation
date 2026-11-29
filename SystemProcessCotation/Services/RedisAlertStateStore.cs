@@ -11,8 +11,14 @@ public class RedisAlertStateStore : IAlertStateStore
     private readonly IDatabase _db;
 
     public RedisAlertStateStore(IConnectionMultiplexer connection)
-        : this(ArgumentNullException.ThrowIfNull(connection).GetDatabase())
+        : this(GetDatabase(connection))
     {
+    }
+
+    private static IDatabase GetDatabase(IConnectionMultiplexer connection)
+    {
+        ArgumentNullException.ThrowIfNull(connection);
+        return connection.GetDatabase();
     }
 
     internal RedisAlertStateStore(IDatabase database)
