@@ -33,7 +33,8 @@ public class CotationService : ICotationService
 
     public CotationService(HttpClient httpClient)
     {
-        _httpClient = ArgumentNullException.ThrowIfNull(httpClient);
+        ArgumentNullException.ThrowIfNull(httpClient);
+        _httpClient = httpClient;
     }
 
     public async Task<CotationResult> GetCotationAsync(string symbol, CancellationToken cancellationToken = default)
