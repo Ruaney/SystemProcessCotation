@@ -11,7 +11,8 @@ public class TradingService : ITradingService
 
     public TradingService(ILogger<TradingService> logger)
     {
-        _logger = ArgumentNullException.ThrowIfNull(logger);
+        ArgumentNullException.ThrowIfNull(logger);
+        _logger = logger;
     }
 
     public Task<TradingAlert?> AnalyzeCotationAsync(CotationResult cotation, TradingSettings settings, CancellationToken cancellationToken = default)
