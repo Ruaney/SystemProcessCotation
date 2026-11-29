@@ -50,7 +50,11 @@ public class EmailService : IEmailService
             throw new FormatException($"O endereço de email '{parameterName}' é obrigatório.");
         }
 
-        var mailbox = MailboxAddress.Parse(address.Trim());
+        if (!MailboxAddress.TryParse(address.Trim(), out var mailbox))
+        {
+            throw new FormatException($"O endereço de email '{parameterName}' é inválido.");
+        }
+
         var domain = mailbox.Address.Split('@', 2).ElementAtOrDefault(1);
         if (string.IsNullOrWhiteSpace(domain)
             || !HasValidHostName(domain))
