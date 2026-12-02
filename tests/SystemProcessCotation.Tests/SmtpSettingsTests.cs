@@ -159,6 +159,15 @@ public class SmtpSettingsTests
     }
 
     [Fact]
+    public void IsConfigured_ReturnsFalseWhenEmailLocalPartExceedsLimit()
+    {
+        var settings = CreateConfiguredSettings();
+        settings.FromAddress = $"{new string('a', 65)}@example.com";
+
+        Assert.False(settings.IsConfigured);
+    }
+
+    [Fact]
     public void IsConfigured_ReturnsFalseWhenDnsLabelExceedsLimit()
     {
         var settings = new global::SmtpSettings

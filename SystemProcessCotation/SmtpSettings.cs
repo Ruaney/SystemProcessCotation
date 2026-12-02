@@ -51,6 +51,7 @@ public class SmtpSettings
         var parts = address.Address.Split('@', 2, StringSplitOptions.TrimEntries);
         return parts.Length == 2
             && !string.IsNullOrWhiteSpace(parts[0])
+            && parts[0].Length <= 64
             && IsValidAddressDomain(parts[1]);
     }
 
