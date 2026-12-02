@@ -150,7 +150,7 @@ public class CotationService : ICotationService
 
     private static IEnumerable<string> ExtractSemanticDataAttributePrices(HtmlDocument doc)
     {
-        var priceNodes = doc.DocumentNode.SelectNodes("//*[@data-price or @data-price-value or @data-last-trade-price or @data-last-trade or @data-regular-market-price or @data-regular-market-previous-close or @data-regular-market-day-high or @data-regular-market-day-low or @data-fifty-two-week-high or @data-fifty-two-week-low or @data-post-market-price or @data-pre-market-price or @data-after-hours-price or @data-delayed-price or @data-current-price or @data-last-price or @data-market-price or @data-quote or @data-value or @data-bid or @data-ask or @data-close or @data-close-price or @data-settlement or @data-open or @data-open-price or @data-high or @data-low or @data-previous-close or @data-previous-close-price or @data-adjusted-close or @data-last or @data-current or @data-closing-price or @data-opening-price or @data-final-price]");
+        var priceNodes = doc.DocumentNode.SelectNodes("//*[@data-price or @data-price-value or @data-last-trade-price or @data-last-trade or @data-regular-market-price or @data-regular-market-previous-close or @data-regular-market-day-high or @data-regular-market-day-low or @data-fifty-two-week-high or @data-fifty-two-week-low or @data-post-market-price or @data-pre-market-price or @data-after-hours-price or @data-delayed-price or @data-current-price or @data-last-price or @data-market-price or @data-quote or @data-quote-price or @data-value or @data-bid or @data-ask or @data-close or @data-close-price or @data-settlement or @data-open or @data-open-price or @data-high or @data-low or @data-previous-close or @data-previous-close-price or @data-adjusted-close or @data-last or @data-current or @data-closing-price or @data-opening-price or @data-final-price]");
         if (priceNodes is null)
         {
             yield break;
@@ -178,6 +178,7 @@ public class CotationService : ICotationService
                 yield return node.GetAttributeValue("data-last-price", string.Empty);
                 yield return node.GetAttributeValue("data-market-price", string.Empty);
                 yield return node.GetAttributeValue("data-quote", string.Empty);
+                yield return node.GetAttributeValue("data-quote-price", string.Empty);
                 yield return node.GetAttributeValue("data-value", string.Empty);
                 yield return node.GetAttributeValue("data-bid", string.Empty);
                 yield return node.GetAttributeValue("data-ask", string.Empty);
