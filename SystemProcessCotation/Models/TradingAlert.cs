@@ -50,9 +50,15 @@ public class TradingAlert : IValidatableMessage
         }
 
         var withoutFormatCharacters = string.Concat((symbol ?? string.Empty)
-            .Where(c => char.GetUnicodeCategory(c) != UnicodeCategory.Format));
+            .Where(c => !IsUnsafeDisplayCharacter(c)));
         return withoutFormatCharacters.Trim().ToUpperInvariant();
     }
+
+    private static bool IsUnsafeDisplayCharacter(char value) =>
+        char.IsControl(value)
+        || char.GetUnicodeCategory(value) is UnicodeCategory.Format
+            or UnicodeCategory.LineSeparator
+            or UnicodeCategory.ParagraphSeparator;
 
     private static string FormatPrice(double price) =>
         price.ToString("N2", BrazilianCulture);

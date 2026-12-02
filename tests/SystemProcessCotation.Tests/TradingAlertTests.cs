@@ -134,4 +134,17 @@ public class TradingAlertTests
 
         Assert.Equal("Alerta COMPRA - PETR-4 - R$ 29,90", alert.GetSubject());
     }
+
+    [Fact]
+    public void GetSubject_RemovesLineSeparatorsFromInvalidSymbols()
+    {
+        var alert = new global::TradingAlert
+        {
+            Type = global::AlertType.Buy,
+            Symbol = "PETR\u20284",
+            CurrentPrice = 29.90
+        };
+
+        Assert.Equal("Alerta COMPRA - PETR4 - R$ 29,90", alert.GetSubject());
+    }
 }
