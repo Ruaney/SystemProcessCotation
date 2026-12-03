@@ -385,6 +385,7 @@ public class CotationService : ICotationService
         || name.Equals("targetPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("fairValue", StringComparison.OrdinalIgnoreCase)
         || name.Equals("highPrice", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("high", StringComparison.OrdinalIgnoreCase)
         || name.Equals("dayHigh", StringComparison.OrdinalIgnoreCase)
         || name.Equals("regularMarketDayHigh", StringComparison.OrdinalIgnoreCase);
 
