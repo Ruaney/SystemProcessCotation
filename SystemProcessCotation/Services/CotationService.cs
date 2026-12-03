@@ -359,6 +359,7 @@ public class CotationService : ICotationService
         || name.Equals("bidPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("bid", StringComparison.OrdinalIgnoreCase)
         || name.Equals("askPrice", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("ask", StringComparison.OrdinalIgnoreCase)
         || name.Equals("postMarketPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("afterHoursPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("extendedMarketPrice", StringComparison.OrdinalIgnoreCase)
