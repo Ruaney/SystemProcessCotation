@@ -351,6 +351,7 @@ public class CotationService : ICotationService
         name.Equals("price", StringComparison.OrdinalIgnoreCase)
         || name.Equals("currentPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("lastPrice", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("lastTradePrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("marketPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("regularMarketPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("regularMarketPreviousClose", StringComparison.OrdinalIgnoreCase)
