@@ -363,6 +363,7 @@ public class CotationService : ICotationService
         || name.Equals("adjustedClose", StringComparison.OrdinalIgnoreCase)
         || name.Equals("adjustedClosePrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("closePrice", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("closingPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("close", StringComparison.OrdinalIgnoreCase)
         || name.Equals("officialClose", StringComparison.OrdinalIgnoreCase)
         || name.Equals("bidPrice", StringComparison.OrdinalIgnoreCase)
