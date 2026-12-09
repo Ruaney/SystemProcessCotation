@@ -390,6 +390,7 @@ public class CotationService : ICotationService
         || name.Equals("indicativePrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("preMarketPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("averagePrice", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("weightedAveragePrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("openPrice", StringComparison.OrdinalIgnoreCase)
         || name.Equals("open", StringComparison.OrdinalIgnoreCase)
         || name.Equals("regularMarketOpen", StringComparison.OrdinalIgnoreCase)
