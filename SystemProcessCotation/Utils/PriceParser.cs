@@ -10,6 +10,7 @@ public static class PriceParser
     private static readonly Regex DollarIsoMarker = new(@"USD", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     private static readonly Regex DollarMarker = new(@"\$", RegexOptions.CultureInvariant);
     private static readonly Regex EuroIsoMarker = new(@"EUR", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+    private static readonly Regex EuroMarker = new(@"€", RegexOptions.CultureInvariant);
     private static readonly Regex NumericCandidate = new(@"[+-]?\d+(?:(?:[.,]\d+)|(?:['’]\d{3})|(?:\s+\d{3}))*", RegexOptions.CultureInvariant);
     private static readonly Regex ApostropheThousandsValue = new(@"^[+-]?\d{1,3}(?:['’]\d{3})+(?:[.,]\d+)?$", RegexOptions.CultureInvariant);
     private static readonly Regex DottedDateCandidate = new(@"^\d{1,2}\.\d{1,2}\.\d{2,4}$", RegexOptions.CultureInvariant);
@@ -71,7 +72,8 @@ public static class PriceParser
         var withoutBrazilianIsoMarker = BrazilianIsoMarker.Replace(withoutRealMarker, string.Empty);
         var withoutDollarIsoMarker = DollarIsoMarker.Replace(withoutBrazilianIsoMarker, string.Empty);
         var withoutDollarMarker = DollarMarker.Replace(withoutDollarIsoMarker, string.Empty);
-        return EuroIsoMarker.Replace(withoutDollarMarker, string.Empty);
+        var withoutEuroIsoMarker = EuroIsoMarker.Replace(withoutDollarMarker, string.Empty);
+        return EuroMarker.Replace(withoutEuroIsoMarker, string.Empty);
     }
 
     private static string NormalizeMinusSigns(string value) =>

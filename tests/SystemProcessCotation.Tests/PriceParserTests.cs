@@ -48,6 +48,17 @@ public class PriceParserTests
     }
 
     [Theory]
+    [InlineData("€1.234,56", 1234.56)]
+    [InlineData("31,42 €", 31.42)]
+    public void TryParse_AcceptsEuroCurrencyMarkers(string value, double expected)
+    {
+        var parsed = global::PriceParser.TryParse(value, out var price);
+
+        Assert.True(parsed);
+        Assert.Equal(expected, price);
+    }
+
+    [Theory]
     [InlineData("R $ 31,42", 31.42)]
     [InlineData("R \u00A0$ 31,42", 31.42)]
     [InlineData("BRL 31,42", 31.42)]
