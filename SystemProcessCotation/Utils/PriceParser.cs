@@ -8,6 +8,7 @@ public static class PriceParser
     private static readonly Regex BrazilianRealMarker = new(@"R\s*\$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     private static readonly Regex BrazilianIsoMarker = new(@"BRL", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     private static readonly Regex DollarIsoMarker = new(@"USD", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+    private static readonly Regex DollarMarker = new(@"\$", RegexOptions.CultureInvariant);
     private static readonly Regex NumericCandidate = new(@"[+-]?\d+(?:(?:[.,]\d+)|(?:['’]\d{3})|(?:\s+\d{3}))*", RegexOptions.CultureInvariant);
     private static readonly Regex ApostropheThousandsValue = new(@"^[+-]?\d{1,3}(?:['’]\d{3})+(?:[.,]\d+)?$", RegexOptions.CultureInvariant);
     private static readonly Regex DottedDateCandidate = new(@"^\d{1,2}\.\d{1,2}\.\d{2,4}$", RegexOptions.CultureInvariant);
@@ -67,7 +68,8 @@ public static class PriceParser
     {
         var withoutRealMarker = BrazilianRealMarker.Replace(value ?? string.Empty, string.Empty);
         var withoutBrazilianIsoMarker = BrazilianIsoMarker.Replace(withoutRealMarker, string.Empty);
-        return DollarIsoMarker.Replace(withoutBrazilianIsoMarker, string.Empty);
+        var withoutDollarIsoMarker = DollarIsoMarker.Replace(withoutBrazilianIsoMarker, string.Empty);
+        return DollarMarker.Replace(withoutDollarIsoMarker, string.Empty);
     }
 
     private static string NormalizeMinusSigns(string value) =>
