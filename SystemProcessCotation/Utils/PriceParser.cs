@@ -16,6 +16,7 @@ public static class PriceParser
     private static readonly Regex RubleMarker = new(@"(?:RUB|₽)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     private static readonly Regex RupeeMarker = new(@"(?:INR|₹)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     private static readonly Regex LiraMarker = new(@"(?:TRY|₺)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+    private static readonly Regex WonMarker = new(@"(?:KRW|₩)", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
     private static readonly Regex NumericCandidate = new(@"[+-]?\d+(?:(?:[.,]\d+)|(?:['’]\d{3})|(?:\s+\d{3}))*", RegexOptions.CultureInvariant);
     private static readonly Regex ApostropheThousandsValue = new(@"^[+-]?\d{1,3}(?:['’]\d{3})+(?:[.,]\d+)?$", RegexOptions.CultureInvariant);
     private static readonly Regex DottedDateCandidate = new(@"^\d{1,2}\.\d{1,2}\.\d{2,4}$", RegexOptions.CultureInvariant);
@@ -83,7 +84,8 @@ public static class PriceParser
         var withoutYenMarker = YenMarker.Replace(withoutPoundMarker, string.Empty);
         var withoutRubleMarker = RubleMarker.Replace(withoutYenMarker, string.Empty);
         var withoutRupeeMarker = RupeeMarker.Replace(withoutRubleMarker, string.Empty);
-        return LiraMarker.Replace(withoutRupeeMarker, string.Empty);
+        var withoutLiraMarker = LiraMarker.Replace(withoutRupeeMarker, string.Empty);
+        return WonMarker.Replace(withoutLiraMarker, string.Empty);
     }
 
     private static string NormalizeMinusSigns(string value) =>

@@ -114,6 +114,17 @@ public class PriceParserTests
     }
 
     [Theory]
+    [InlineData("KRW 1,234", 1234.00)]
+    [InlineData("₩ 31,420", 31420.00)]
+    public void TryParse_AcceptsWonCurrencyMarkers(string value, double expected)
+    {
+        var parsed = global::PriceParser.TryParse(value, out var price);
+
+        Assert.True(parsed);
+        Assert.Equal(expected, price);
+    }
+
+    [Theory]
     [InlineData("R $ 31,42", 31.42)]
     [InlineData("R \u00A0$ 31,42", 31.42)]
     [InlineData("BRL 31,42", 31.42)]
